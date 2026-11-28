@@ -167,9 +167,84 @@ line-height: 1.6;
     margin: 15px auto;
     filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
 }
+        /* 読みやすさ調整（改行・行間） */
+        body {
+            line-break: strict;
+        }
+
+        p {
+            overflow-wrap: break-word;
+        }
+
+        h2, h3 {
+            text-wrap: balance;
+        }
+
+        .hero p,
+        .about p,
+        .products p {
+            max-width: 660px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        input, select, textarea {
+            font-size: 16px;
+        }
+
         @media (max-width: 600px) {
+            .hero {
+                padding: 44px 16px;
+            }
+
             .hero h2 {
                 font-size: 31px;
+                line-height: 1.5;
+            }
+
+            .hero a {
+                margin: 6px;
+                padding: 14px 24px;
+            }
+
+            nav {
+                padding: 10px;
+            }
+
+            nav a {
+                margin: 6px 8px;
+                font-size: 15px;
+                display: inline-block;
+            }
+
+            .products {
+                padding: 28px 10px;
+            }
+
+            .product {
+                margin: 12px auto;
+                padding: 22px 16px;
+            }
+
+            .about {
+                padding: 36px 16px;
+            }
+
+            .about-item {
+                padding: 20px 16px;
+                margin: 14px auto;
+            }
+
+            #legal {
+                text-align: left !important;
+            }
+
+            #legal h2 {
+                text-align: center;
+            }
+
+            footer {
+                padding: 20px 14px;
             }
         }
 </style>

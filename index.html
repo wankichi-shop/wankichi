@@ -708,6 +708,16 @@ date.textContent = get("date");
 const summary = document.createElement("p");
 // 記事の写真を表示
 const imagePath = get("image");
+// 記事の動画を表示
+const videoPath = get("video");
+const topicVideo = document.createElement("video");
+topicVideo.src = videoPath;
+topicVideo.controls = true;
+topicVideo.playsInline = true;
+topicVideo.preload = "metadata";
+topicVideo.style.cssText =
+"display:block;max-width:90%;width:500px;height:auto;margin:20px auto;border-radius:15px;";
+const imagePath = get("image");
 const topicImage = document.createElement("img");
 topicImage.src = imagePath;
 topicImage.alt = get("title");
@@ -742,6 +752,7 @@ readMore.addEventListener("click", function() {
 // カードに記事を追加
 card.append(date, title, summary);
 if (imagePath) card.appendChild(topicImage);
+if (videoPath) card.appendChild(topicVideo);
 card.append(readMore, article);
 list.appendChild(card);  
     }

@@ -706,6 +706,7 @@ const date = document.createElement("p");
 date.textContent = get("date");
 
 const summary = document.createElement("p");
+summary.textContent = get("summary");
 // 記事の写真を表示
 const imagePath = get("image");
 // 記事の動画を表示
@@ -717,7 +718,6 @@ topicVideo.playsInline = true;
 topicVideo.preload = "metadata";
 topicVideo.style.cssText =
 "display:block;max-width:90%;width:500px;height:auto;margin:20px auto;border-radius:15px;";
-const imagePath = get("image");
 const topicImage = document.createElement("img");
 topicImage.src = imagePath;
 topicImage.alt = get("title");

@@ -325,6 +325,14 @@ line-height: 1.6;
 
 <p class="product-price">価格：1gあたり30円（20gから注文可能）</p>
 </div>
+
+    <div class="product">
+        <h3>🎁 おためしパック（4種セット）</h3>
+ <img src="otameshi_pack.jpg" alt="おためしパック（4種セット）の写真" width="180">
+   <p class="product-description" style="text-align:left;">鹿肉・猪肉・鹿肉肝臓・鹿肉トライブの4種類（各20g）が全部試せる、初めての方におすすめのセットです。通常2,400円のところ、お一人様1回限り1割引でご提供します</p>
+
+<p class="product-price">価格：2,160円（税込）＋送料550円 ※お一人様1回限り</p>
+</div>
 </section>
 
 <section class="about" id="about">
@@ -370,6 +378,7 @@ line-height: 1.6;
   <option value="鹿ジャーキー">鹿ジャーキー</option>
   <option value="鹿肉肝臓ジャーキー">鹿肉肝臓ジャーキー</option>
   <option value="鹿肉トライブジャーキー">鹿肉トライブジャーキー</option>
+  <option value="おためしパック">おためしパック（4種セット）</option>
 </select>
 </p>
 
@@ -473,8 +482,20 @@ line-height: 1.6;
 <script>
 const gramsInput = document.getElementById("grams");
 const totalDisplay = document.getElementById("total");
+const productSelect = document.getElementById("product");
+const TRIAL_PRICE = 2160;
+function isTrial() { return productSelect.value === "おためしパック"; }
+function updateTotalForTrial() {
+    totalDisplay.textContent = "商品代金：2,160円 ＋ 送料550円 ＝ 合計金額：2,710円";
+}
+productSelect.addEventListener("change", function() {
+    gramsInput.disabled = isTrial();
+    if (isTrial()) { updateTotalForTrial(); }
+    else { gramsInput.dispatchEvent(new Event('input', {bubbles:true})); }
+});
 
 gramsInput.addEventListener("input", function() {
+    if (isTrial()) { updateTotalForTrial(); return; }
     const grams = Number(this.value);
 
     if (this.value === "") {
@@ -498,13 +519,13 @@ document.getElementById("message").textContent = "";
     const product = document.getElementById("product").value;
     const grams = Number(gramsInput.value);
 
-    if (!Number.isInteger(grams) || grams < 20 || grams % 20 !== 0) {
+    if (!isTrial() && (!Number.isInteger(grams) || grams < 20 || grams % 20 !== 0)) {
         document.getElementById("message").textContent =
             "20g以上の数量を入力してください。";
         return;
     }
 
-   const price = grams * 30;
+   const price = isTrial() ? TRIAL_PRICE : grams * 30;
 const shipping = 550;
 const total = price + shipping;
 
@@ -530,7 +551,7 @@ if (!email.includes("@")) {
 const body =
     "【わんきち 商品注文】\n\n" +
     "商品：" + product + "\n" +
-    "希望数量：" + grams + "g\n" +
+    "希望数量：" + (isTrial() ? "1セット（20g×4種類）" : grams + "g") + "\n" +
    "商品代金：" + price.toLocaleString() + "円\n" +
 "送料：" + shipping.toLocaleString() + "円\n" +
 "お支払い合計：" + total.toLocaleString() + "円\n\n" +
@@ -551,7 +572,7 @@ input.type = "hidden";
 input.name = "payload";
 input.value = JSON.stringify({
     product: product,
-    grams: grams,
+    grams: isTrial() ? 80 : grams,
     price: price,
     shipping: shipping,
     total: total,

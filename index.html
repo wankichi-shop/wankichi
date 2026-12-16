@@ -310,7 +310,7 @@ line-height: 1.6;
         <h3>🦌 鹿・ボーンブロス（一番のおすすめ）</h3>
  <img src="upload.webp" alt="鹿・ボーンブロスの写真" width="180">
    <p class="product-description" style="text-align:left;">鹿骨と水だけで長時間煮込んだ、100％国産・天然鹿のスープ。添加物・保存料不使用。骨や軟骨、結合組織由来のコラーゲン、煮込むことで生じるゼラチン、アミノ酸、骨から溶け出すミネラルを含みます。ドライフードにかけて食いつきをよくしたり、水をあまり飲まない犬の水分補給をサポートしたり、食事に風味とバリエーションを加えられます。倍に希釈して、体重5kgで10g程度が目安です。内容量120g<br>※関節や皮膚への効果が医学的に証明されているわけではありません。</p>
-<p class="product-price">価格：1,000円</p>
+<p class="product-price">価格：1,000円（120g）（120g）</p>
 </div>
 
 
@@ -402,7 +402,7 @@ line-height: 1.6;
 </select>
 </p>
 
-<p>注文量（20g単位・20g以上）：</p>
+<p id="grams-label">注文量（20g単位・20g以上）：</p>
 <div style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:nowrap;">
 <button type="button" onclick="document.getElementById('grams').stepDown(); document.getElementById('grams').dispatchEvent(new Event('input',{bubbles:true}))">－</button>
 <input type="number" id="grams" min="20" step="20" value="20" style="width:100px; text-align:center;">
@@ -512,6 +512,7 @@ function updateTotalForTrial() {
 }
 productSelect.addEventListener("change", function() {
     gramsInput.disabled = isTrial() || isBoneBroth();
+    document.getElementById("grams-label").textContent = isBoneBroth() ? "注文量：1個（120g）" : isTrial() ? "注文量：1セット（20g×4種類）" : "注文量（20g単位・20g以上）：";
     if (isTrial()) { updateTotalForTrial(); }
     else if (isBoneBroth()) { updateTotalForBoneBroth(); }
     else { gramsInput.dispatchEvent(new Event('input', {bubbles:true})); }
@@ -543,13 +544,13 @@ document.getElementById("message").textContent = "";
     const product = document.getElementById("product").value;
     const grams = Number(gramsInput.value);
 
-    if (!isTrial() && (!Number.isInteger(grams) || grams < 20 || grams % 20 !== 0)) {
+    if (!isTrial() && !isBoneBroth() && (!Number.isInteger(grams) || grams < 20 || grams % 20 !== 0)) {
         document.getElementById("message").textContent =
             "20g以上の数量を入力してください。";
         return;
     }
 
-   const price = isTrial() ? TRIAL_PRICE : grams * 30;
+   const price = isTrial() ? TRIAL_PRICE : isBoneBroth() ? 1000 : grams * 30;
 const shipping = 550;
 const total = price + shipping;
 
@@ -575,7 +576,7 @@ if (!email.includes("@")) {
 const body =
     "【わんきち 商品注文】\n\n" +
     "商品：" + product + "\n" +
-    "希望数量：" + (isTrial() ? "1セット（20g×4種類）" : grams + "g") + "\n" +
+    "希望数量：" + (isTrial() ? "1セット（20g×4種類）" : isBoneBroth() ? "1個（120g）" : grams + "g") + "\n" +
    "商品代金：" + price.toLocaleString() + "円\n" +
 "送料：" + shipping.toLocaleString() + "円\n" +
 "お支払い合計：" + total.toLocaleString() + "円\n\n" +
@@ -596,7 +597,7 @@ input.type = "hidden";
 input.name = "payload";
 input.value = JSON.stringify({
     product: product,
-    grams: isTrial() ? 80 : grams,
+    grams: isTrial() ? 80 : isBoneBroth() ? 120 : grams,
     price: price,
     shipping: shipping,
     total: total,

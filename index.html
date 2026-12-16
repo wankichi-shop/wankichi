@@ -403,7 +403,7 @@ line-height: 1.6;
 </p>
 
 <p id="grams-label">注文数（1袋＝20g）：</p>
-<div style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:nowrap;">
+<div id="grams-row" style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:nowrap;">
 <button type="button" onclick="document.getElementById('grams').stepDown(); document.getElementById('grams').dispatchEvent(new Event('input',{bubbles:true}))">－</button>
 <input type="number" id="grams" min="1" step="1" value="1" style="width:100px; text-align:center;">
 <button type="button" onclick="document.getElementById('grams').stepUp(); document.getElementById('grams').dispatchEvent(new Event('input',{bubbles:true}))">＋</button>
@@ -513,6 +513,7 @@ function updateTotalForTrial() {
 productSelect.addEventListener("change", function() {
     gramsInput.disabled = isTrial() || isBoneBroth();
     if (isTrial() || isBoneBroth()) { gramsInput.value = 1; }
+    document.getElementById("grams-row").style.display = (isTrial() || isBoneBroth()) ? "none" : "flex";
     document.getElementById("grams-label").textContent = isBoneBroth() ? "注文量：1個（120g）" : isTrial() ? "注文量：1セット（20g×4種類）" : "注文数（1袋＝20g）：";
     if (isTrial()) { updateTotalForTrial(); }
     else if (isBoneBroth()) { updateTotalForBoneBroth(); }

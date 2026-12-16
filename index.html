@@ -504,17 +504,21 @@ const totalDisplay = document.getElementById("total");
 const productSelect = document.getElementById("product");
 const TRIAL_PRICE = 2160;
 function isTrial() { return productSelect.value === "おためしパック"; }
+function isBoneBroth() { return productSelect.value === "鹿・ボーンブロス"; }
+function updateTotalForBoneBroth() { totalDisplay.textContent = "商品代金：1,000円 ＋ 送料550円 ＝ 合計金額：1,550円"; }
 function updateTotalForTrial() {
     totalDisplay.textContent = "商品代金：2,160円 ＋ 送料550円 ＝ 合計金額：2,710円";
 }
 productSelect.addEventListener("change", function() {
-    gramsInput.disabled = isTrial();
+    gramsInput.disabled = isTrial() || isBoneBroth();
     if (isTrial()) { updateTotalForTrial(); }
+    else if (isBoneBroth()) { updateTotalForBoneBroth(); }
     else { gramsInput.dispatchEvent(new Event('input', {bubbles:true})); }
 });
 
 gramsInput.addEventListener("input", function() {
     if (isTrial()) { updateTotalForTrial(); return; }
+    if (isBoneBroth()) { updateTotalForBoneBroth(); return; }
     const grams = Number(this.value);
 
     if (this.value === "") {
